@@ -3,46 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>20 часов — трекер навыка</title>
+<title>20 часов — Кубик Рубика</title>
 <style>
   :root{
-    --paper: #EFEAE0;
-    --paper-line: #D8D0BF;
-    --ink: #232320;
-    --ink-soft: #5B564C;
-    --amber: #C6772F;
-    --amber-dim: #E3B98A;
-    --pine: #3C6E5C;
-    --pine-dim: #BFD6CC;
-    --red: #A6432F;
-    --card: #F7F4EE;
-    --radius: 10px;
+    --bg: #14161C;
+    --bg-grid: #191C24;
+    --line: #2A2E38;
+    --card: #1C1F27;
+    --card-raised: #21242E;
+    --ink: #ECEEF3;
+    --ink-soft: #9AA0AC;
+    --ink-faint: #5C616E;
+    --teal: #2FB8A6;
+    --teal-dim: #1D4F49;
+    --white-c: #F4F4F0;
+    --yellow-c: #E8C13D;
+    --green-c: #3FA76F;
+    --blue-c: #3E77B0;
+    --orange-c: #D9782E;
+    --red-c: #D6543F;
+    --gray-c: #3A3E48;
+    --radius: 12px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
     background:
-      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 28px,
-      var(--paper);
+      radial-gradient(circle at 12% 8%, rgba(47,184,166,0.08), transparent 40%),
+      var(--bg);
     color:var(--ink);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     min-height:100vh;
-    padding: 20px 16px 60px;
+    padding: 22px 16px 60px;
   }
-  @font-face{
-    font-family:'SG';
-    src:local('Space Grotesk');
-  }
-  .wrap{max-width:640px;margin:0 auto;}
+  .wrap{max-width:680px;margin:0 auto;}
 
-  header{margin-bottom:22px;}
+  header{margin-bottom:20px;}
   .eyebrow{
     font-family:'IBM Plex Mono', monospace;
     font-size:11px;
     letter-spacing:0.14em;
     text-transform:uppercase;
-    color:var(--ink-soft);
-    margin:0 0 6px;
+    color:var(--teal);
+    margin:0 0 8px;
   }
   h1{
     font-family:'Space Grotesk', 'Inter', sans-serif;
@@ -51,160 +54,128 @@
     margin:0 0 14px;
     line-height:1.1;
   }
-  .skill-name-row{
-    display:flex; gap:8px; align-items:center;
-  }
+  .skill-name-row{display:flex; gap:8px; align-items:center;}
   #skillName{
     flex:1;
     font-family:'Space Grotesk', sans-serif;
-    font-size:18px;
+    font-size:17px;
     font-weight:600;
     background:transparent;
     border:none;
-    border-bottom:2px dashed var(--paper-line);
+    border-bottom:2px dashed var(--line);
     padding:4px 2px;
     color:var(--ink);
     min-width:0;
   }
-  #skillName:focus{outline:none; border-bottom-color:var(--amber);}
-
-  /* ---- Dial: signature element ---- */
-  .dial-card{
-    background:var(--card);
-    border:1px solid var(--paper-line);
-    border-radius:var(--radius);
-    padding:20px;
-    display:flex;
-    gap:20px;
-    align-items:center;
-    margin-bottom:18px;
-    flex-wrap:wrap;
-  }
-  .dial-svg-wrap{ position:relative; width:150px; height:150px; flex-shrink:0; }
-  .dial-readout{
-    position:absolute; inset:0;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-  }
-  .dial-hours{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:28px; font-weight:700; color:var(--ink);
-  }
-  .dial-of{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px; color:var(--ink-soft); margin-top:2px;
-  }
-  .dial-stats{flex:1; min-width:160px;}
-  .stat-line{
-    display:flex; justify-content:space-between;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    padding:5px 0;
-    border-bottom:1px solid var(--paper-line);
-  }
-  .stat-line span:first-child{color:var(--ink-soft);}
-  .stat-line span:last-child{font-weight:600;}
+  #skillName:focus{outline:none; border-bottom-color:var(--teal);}
 
   section{
     background:var(--card);
-    border:1px solid var(--paper-line);
+    border:1px solid var(--line);
     border-radius:var(--radius);
     padding:18px;
     margin-bottom:16px;
   }
   h2{
     font-family:'Space Grotesk', sans-serif;
-    font-size:15px;
+    font-size:14px;
     text-transform:uppercase;
     letter-spacing:0.06em;
-    margin:0 0 12px;
+    margin:0 0 4px;
     display:flex; align-items:center; gap:8px;
-  }
-  h2 .num{
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--amber);
-    font-size:13px;
-  }
-
-  /* subskills */
-  .sub-item{
-    display:flex; align-items:center; gap:10px;
-    padding:8px 0;
-    border-bottom:1px solid var(--paper-line);
-  }
-  .sub-item:last-child{border-bottom:none;}
-  .sub-item input[type=checkbox]{
-    width:18px; height:18px; accent-color:var(--pine); flex-shrink:0;
-  }
-  .sub-item span{flex:1; font-size:14px;}
-  .sub-item.done span{ color:var(--ink-soft); text-decoration:line-through; }
-  .sub-item button{
-    background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:16px; padding:2px 6px;
-  }
-  .add-row{display:flex; gap:8px; margin-top:10px;}
-  .add-row input{flex:1;}
-
-  input[type=text], input[type=number], input[type=date], textarea{
-    font-family:'Inter', sans-serif;
-    font-size:14px;
-    padding:9px 10px;
-    border:1px solid var(--paper-line);
-    border-radius:6px;
-    background:#fff;
     color:var(--ink);
-    width:100%;
   }
-  textarea{resize:vertical; min-height:40px;}
+  h2 .num{ font-family:'IBM Plex Mono', monospace; color:var(--teal); font-size:12px; }
+  .section-sub{ font-size:12px; color:var(--ink-soft); margin:0 0 14px; }
 
-  button.btn{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:13px;
-    border:none;
-    border-radius:6px;
-    padding:9px 14px;
-    cursor:pointer;
-    background:var(--ink);
-    color:var(--paper);
-    white-space:nowrap;
+  /* ---- dial ---- */
+  .dial-card{ display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  .dial-svg-wrap{ position:relative; width:140px; height:140px; flex-shrink:0; }
+  .dial-readout{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .dial-hours{ font-family:'IBM Plex Mono', monospace; font-size:26px; font-weight:700; color:var(--ink); }
+  .dial-of{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-top:2px; }
+  .dial-stats{flex:1; min-width:160px;}
+  .stat-line{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding:6px 0; border-bottom:1px solid var(--line);
   }
-  button.btn.amber{background:var(--amber); color:#fff;}
-  button.btn.ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--paper-line);}
-  button.btn:active{transform:translateY(1px);}
+  .stat-line:last-child{border-bottom:none;}
+  .stat-line span:first-child{color:var(--ink-soft);}
+  .stat-line span:last-child{font-weight:600;}
+
+  .milestone{
+    text-align:center; padding:16px; font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:16px; color:#0F2D28;
+    background: var(--teal); border-radius:var(--radius); margin-bottom:16px; display:none;
+  }
+  .milestone.show{display:block;}
+
+  /* ---- modules ---- */
+  .module{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .module:last-child{border-bottom:none; padding-bottom:0;}
+  .module:first-child{padding-top:0;}
+  .mod-diagram{ flex-shrink:0; width:96px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .mod-body{ flex:1; min-width:0; }
+  .mod-tag{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:0.05em; padding:2px 7px; border-radius:4px; margin-bottom:6px; color:#14161C; font-weight:700;
+  }
+  .mod-title{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:15px; margin:0 0 6px; }
+  .mod-text{ font-size:13.5px; line-height:1.55; color:#D6D9E0; margin:0 0 10px; }
+  .mod-controls{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .video-link{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--teal);
+    text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+    border:1px solid var(--teal-dim); padding:6px 10px; border-radius:6px;
+  }
+  .video-link:hover{ background:var(--teal-dim); }
+  .understand-label{
+    display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-soft); cursor:pointer;
+  }
+  .understand-label input{ width:16px; height:16px; accent-color:var(--teal); }
+  .understand-label.done{ color:var(--green-c); }
 
   /* session form */
   .session-form{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .session-form .full{grid-column:1/-1;}
   .session-form label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px; letter-spacing:0.06em; text-transform:uppercase;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase;
     color:var(--ink-soft); display:block; margin-bottom:4px;
   }
-
-  .log-entry{
-    padding:10px 0; border-bottom:1px solid var(--paper-line);
-    display:flex; justify-content:space-between; gap:10px; align-items:flex-start;
+  input[type=text], input[type=number], input[type=date], textarea{
+    font-family:'Inter', sans-serif; font-size:14px; padding:9px 10px;
+    border:1px solid var(--line); border-radius:6px;
+    background:var(--card-raised); color:var(--ink); width:100%;
   }
+  input:focus, textarea:focus{ outline:none; border-color:var(--teal); }
+  textarea{resize:vertical; min-height:40px;}
+
+  button.btn{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:13px;
+    border:none; border-radius:6px; padding:9px 14px; cursor:pointer;
+    background:var(--teal); color:#0F2D28; white-space:nowrap;
+  }
+  button.btn.ghost{ background:transparent; color:var(--ink-soft); border:1px solid var(--line); }
+  button.btn:active{transform:translateY(1px);}
+
+  .log-entry{ padding:10px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
   .log-entry:last-child{border-bottom:none;}
   .log-main{flex:1; min-width:0;}
   .log-date{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
-  .log-dur{font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--pine);}
+  .log-dur{font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--teal);}
   .log-note{font-size:13px; margin-top:3px; color:var(--ink); word-break:break-word;}
   .log-entry button{background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:14px;}
 
-  .empty{color:var(--ink-soft); font-size:13px; font-style:italic; padding:6px 0;}
-
+  .empty{color:var(--ink-faint); font-size:13px; font-style:italic; padding:6px 0;}
   .footer-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;}
+  .note-small{ font-size:12px; color:var(--ink-soft); margin-top:0; }
 
-  .milestone{
-    text-align:center; padding:16px; font-family:'Space Grotesk', sans-serif;
-    font-weight:700; font-size:16px; color:var(--pine);
-    background: var(--pine-dim); border-radius:var(--radius); margin-bottom:16px;
-    display:none;
-  }
-  .milestone.show{display:block;}
-
-  @media (min-width: 600px){
-    .add-row{max-width:420px;}
+  @media (max-width:480px){
+    .module{ flex-direction:column; }
+    .mod-diagram{ width:100%; flex-direction:row; justify-content:flex-start; }
   }
 </style>
 </head>
@@ -221,14 +192,13 @@
 
   <div class="milestone" id="milestone">🎉 20 часов набрано — время проверить себя</div>
 
-  <div class="dial-card">
+  <section class="dial-card">
     <div class="dial-svg-wrap">
-      <svg viewBox="0 0 150 150" width="150" height="150">
-        <circle cx="75" cy="75" r="62" fill="none" stroke="#D8D0BF" stroke-width="12"/>
-        <circle id="dialArc" cx="75" cy="75" r="62" fill="none" stroke="#C6772F" stroke-width="12"
-                stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6"
-                transform="rotate(-90 75 75)"/>
-        <g id="ticks"></g>
+      <svg viewBox="0 0 140 140" width="140" height="140">
+        <circle cx="70" cy="70" r="58" fill="none" stroke="#2A2E38" stroke-width="11"/>
+        <circle id="dialArc" cx="70" cy="70" r="58" fill="none" stroke="#2FB8A6" stroke-width="11"
+                stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4"
+                transform="rotate(-90 70 70)"/>
       </svg>
       <div class="dial-readout">
         <div class="dial-hours" id="hoursReadout">0.0</div>
@@ -238,38 +208,28 @@
     <div class="dial-stats">
       <div class="stat-line"><span>Сессий записано</span><span id="statSessions">0</span></div>
       <div class="stat-line"><span>Осталось часов</span><span id="statRemaining">20.0</span></div>
-      <div class="stat-line"><span>Подпрактик закрыто</span><span id="statSubs">0 / 0</span></div>
-      <div class="stat-line" style="border-bottom:none;"><span>Начато</span><span id="statStarted">—</span></div>
+      <div class="stat-line"><span>Материал понят</span><span id="statUnderstood">0 / 9</span></div>
+      <div class="stat-line"><span>Начато</span><span id="statStarted">—</span></div>
     </div>
-  </div>
+  </section>
 
   <section>
-    <h2><span class="num">01</span> Деконструкция навыка</h2>
-    <div id="subList"></div>
-    <div class="add-row">
-      <input id="newSub" type="text" placeholder="Добавить подпрактику…">
-      <button class="btn ghost" onclick="addSub()">+</button>
-    </div>
+    <h2><span class="num">01</span> Инструкции по шагам</h2>
+    <p class="section-sub">Прочитай шаг, посмотри диаграмму, при желании открой видео — и отметь, что материал понятен, прежде чем переходить к практике.</p>
+    <div id="modules"></div>
   </section>
 
   <section>
     <h2><span class="num">02</span> Записать сессию практики</h2>
     <div class="session-form">
-      <div>
-        <label>Дата</label>
-        <input id="sDate" type="date">
-      </div>
-      <div>
-        <label>Длительность (часы)</label>
-        <input id="sDur" type="number" step="0.1" min="0" placeholder="0.5">
-      </div>
-      <div class="full">
-        <label>Заметка (что тренировал, что мешало)</label>
+      <div><label>Дата</label><input id="sDate" type="date"></div>
+      <div><label>Длительность (часы)</label><input id="sDur" type="number" step="0.1" min="0" placeholder="0.5"></div>
+      <div class="full"><label>Заметка (что тренировал, что мешало)</label>
         <textarea id="sNote" placeholder="Например: разобрал крест первого слоя, путаюсь в обозначениях F' и B'"></textarea>
       </div>
     </div>
     <div class="footer-row" style="margin-top:12px;">
-      <button class="btn amber" onclick="addSession()">Добавить сессию</button>
+      <button class="btn" onclick="addSession()">Добавить сессию</button>
     </div>
   </section>
 
@@ -280,16 +240,13 @@
 
   <section>
     <h2><span class="num">04</span> Данные</h2>
-    <p style="font-size:12px; color:var(--ink-soft); margin-top:0;">
-      Прогресс хранится прямо в этом браузере (localStorage). Если открываешь трекер и с телефона,
-      и с компьютера — это два разных хранилища. Экспортируй JSON на одном устройстве и импортируй на другом,
-      чтобы синхронизировать данные вручную.
-    </p>
+    <p class="note-small">Прогресс хранится в этом браузере (localStorage). Телефон и компьютер — разные хранилища.
+      Экспортируй JSON на одном устройстве и импортируй на другом, чтобы синхронизировать вручную.</p>
     <div class="footer-row">
       <button class="btn ghost" onclick="exportData()">Экспортировать JSON</button>
       <button class="btn ghost" onclick="document.getElementById('importFile').click()">Импортировать JSON</button>
       <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
-      <button class="btn ghost" style="color:var(--red); border-color:var(--red);" onclick="resetAll()">Сбросить всё</button>
+      <button class="btn ghost" style="color:var(--red-c); border-color:var(--red-c);" onclick="resetAll()">Сбросить всё</button>
     </div>
   </section>
 
@@ -297,23 +254,150 @@
 
 <script>
   var STORE_KEY = 'skill20h_v1';
-  var state = null;
+  var COLORS = { white:'#F4F4F0', yellow:'#E8C13D', green:'#3FA76F', blue:'#3E77B0', orange:'#D9782E', red:'#D6543F', gray:'#3A3E48' };
+
+  function gridSVG(pattern){
+    var cell = 22, gap = 2, size = cell*3+gap*2;
+    var s = '<svg viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'">';
+    for(var r=0;r<3;r++){
+      for(var c=0;c<3;c++){
+        var i = r*3+c;
+        var x = c*(cell+gap), y = r*(cell+gap);
+        s += '<rect x="'+x+'" y="'+y+'" width="'+cell+'" height="'+cell+'" rx="3" fill="'+pattern[i]+'" stroke="#14161C" stroke-width="1.5"/>';
+      }
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function netSVG(faces, letters){
+    // cross layout: U top, L F R B row, D bottom. faces = {U,D,F,B,L,R}
+    var cell = 20, g = 2, fs = cell*3+g*2;
+    var cols = [fs+8, 0, fs+8, (fs+8)*2, (fs+8)*3]; // placeholder unused
+    var W = (fs+8)*4, H = (fs+8)*3;
+    function face(cx, cy, color, label){
+      var out = '<g transform="translate('+cx+','+cy+')">';
+      out += '<rect x="0" y="0" width="'+fs+'" height="'+fs+'" rx="4" fill="'+color+'" stroke="#14161C" stroke-width="1.5"/>';
+      if(letters){
+        out += '<text x="'+(fs/2)+'" y="'+(fs/2+5)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#14161C">'+label+'</text>';
+      }
+      out += '</g>';
+      return out;
+    }
+    var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+    s += face(fs+8, 0, faces.U, 'U');
+    s += face(0, fs+8, faces.L, 'L');
+    s += face(fs+8, fs+8, faces.F, 'F');
+    s += face((fs+8)*2, fs+8, faces.R, 'R');
+    s += face((fs+8)*3, fs+8, faces.B, 'B');
+    s += face(fs+8, (fs+8)*2, faces.D, 'D');
+    s += '</svg>';
+    return s;
+  }
+
+  function stopwatchSVG(){
+    return '<svg viewBox="0 0 72 72" width="72" height="72">' +
+      '<circle cx="36" cy="40" r="26" fill="none" stroke="#2FB8A6" stroke-width="4"/>' +
+      '<line x1="36" y1="40" x2="36" y2="24" stroke="#ECEEF3" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="36" y1="40" x2="47" y2="46" stroke="#ECEEF3" stroke-width="3" stroke-linecap="round"/>' +
+      '<line x1="28" y1="8" x2="44" y2="8" stroke="#9AA0AC" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="36" y1="8" x2="36" y2="14" stroke="#9AA0AC" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="40" r="2.5" fill="#2FB8A6"/>' +
+      '</svg>';
+  }
+
+  function permIconSVG(){
+    return '<svg viewBox="0 0 72 72" width="72" height="72">' +
+      gridInline([COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow,COLORS.yellow]) +
+      '</svg>';
+  }
+  function gridInline(pattern){
+    var cell = 20, gap = 2;
+    var s = '<g transform="translate(6,6)">';
+    for(var r=0;r<3;r++){for(var c=0;c<3;c++){
+      var i=r*3+c, x=c*(cell+gap), y=r*(cell+gap);
+      s += '<rect x="'+x+'" y="'+y+'" width="'+cell+'" height="'+cell+'" rx="3" fill="'+pattern[i]+'" stroke="#14161C" stroke-width="1.5"/>';
+    }}
+    s += '</g>';
+    s += '<path d="M 8 66 A 26 26 0 1 1 58 66" fill="none" stroke="#D9782E" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>';
+    s += '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#D9782E"/></marker></defs>';
+    return s;
+  }
+
+  var GRAY = COLORS.gray;
+  var MODULES = [
+    {
+      id:'m1', tag:'НОТАЦИЯ', tagColor:'#9AA0AC',
+      title:'Обозначения ходов',
+      text:'Каждая грань куба — это буква: R (right), L (left), U (up), D (down), F (front), B (back). Буква без штриха — поворот по часовой стрелке (если смотреть прямо на эту грань), со штрихом (\') — против часовой, с цифрой 2 — на 180°. Например, R U R\' U\' — связка ходов, которая встречается почти в каждом методе сборки.',
+      diagram: netSVG({U:COLORS.white,D:COLORS.yellow,F:COLORS.green,B:COLORS.blue,L:COLORS.orange,R:COLORS.red}, true),
+      video:'кубик рубика обозначения ходов R L U D F B туториал'
+    },
+    {
+      id:'m2', tag:'БЕЛЫЙ', tagColor:COLORS.white,
+      title:'Крест на первом слое',
+      text:'Центры не двигаются друг относительно друга — это твои ориентиры. Найди четыре белых рёберных кубика и поставь их так, чтобы белая сторона смотрела на белый центр, а второй цвет совпадал с цветом соседнего центра. Получится настоящий крест, а не просто белый плюсик сверху.',
+      diagram: gridSVG([GRAY,COLORS.white,GRAY, COLORS.white,COLORS.white,COLORS.white, GRAY,COLORS.white,GRAY]),
+      video:'кубик рубика белый крест первый слой туториал для начинающих'
+    },
+    {
+      id:'m3', tag:'БЕЛЫЙ', tagColor:COLORS.white,
+      title:'Белые углы (первый слой)',
+      text:'Найди угловой кубик с белым цветом в верхнем слое. Расположи его над нужным местом (двумя цветами к нужным центрам) и повтори связку R U R\' U\' один-пять раз, пока угол не встанет на место. Повтори для всех четырёх углов — первый слой готов.',
+      diagram: gridSVG([COLORS.white,COLORS.white,COLORS.white, COLORS.white,COLORS.white,COLORS.white, COLORS.white,COLORS.white,COLORS.white]),
+      video:'кубик рубика белые углы первый слой алгоритм'
+    },
+    {
+      id:'m4', tag:'ВТОРОЙ СЛОЙ', tagColor:COLORS.green,
+      title:'Второй слой (рёбра)',
+      text:'Переверни куб белым вниз. Найди в верхнем слое рёберный кубик без жёлтого цвета. Реши, куда он должен встать — вправо или влево — и выполни связку: вправо — U R U\' R\' U\' F\' U F; влево — U\' L\' U L U F U\' F\'. Повтори для всех четырёх рёбер.',
+      diagram: gridSVG([GRAY,GRAY,GRAY, COLORS.green,COLORS.green,COLORS.green, COLORS.green,COLORS.green,COLORS.green]),
+      video:'кубик рубика второй слой рёбра алгоритм туториал'
+    },
+    {
+      id:'m5', tag:'ЖЁЛТЫЙ', tagColor:COLORS.yellow,
+      title:'Жёлтый крест',
+      text:'На верхней грани сейчас может быть точка, уголок или линия. Связка F R U R\' U\' F\' постепенно доводит рисунок до полного жёлтого креста — иногда нужно применить её два раза с поворотом куба между попытками.',
+      diagram: gridSVG([GRAY,COLORS.yellow,GRAY, COLORS.yellow,COLORS.yellow,COLORS.yellow, GRAY,COLORS.yellow,GRAY]),
+      video:'кубик рубика жёлтый крест последний слой алгоритм'
+    },
+    {
+      id:'m6', tag:'ЖЁЛТЫЙ', tagColor:COLORS.yellow,
+      title:'Ориентация углов (OLL)',
+      text:'Доведи всю верхнюю грань до сплошного жёлтого цвета. Сейчас неважно, что боковые цвета ещё вперемешку — важно, чтобы сверху не осталось ничего, кроме жёлтого.',
+      diagram: gridSVG([COLORS.yellow,COLORS.yellow,COLORS.yellow, COLORS.yellow,COLORS.yellow,COLORS.yellow, COLORS.yellow,COLORS.yellow,COLORS.yellow]),
+      video:'кубик рубика OLL ориентация последнего слоя туториал'
+    },
+    {
+      id:'m7', tag:'PLL', tagColor:COLORS.orange,
+      title:'Перестановка углов',
+      text:'Верх уже весь жёлтый — форма не меняется. Теперь угловые кубики последнего слоя переставляются местами так, чтобы их боковые цвета совпали с центрами соответствующих граней.',
+      diagram: permIconSVG(),
+      video:'кубик рубика перестановка углов PLL алгоритм'
+    },
+    {
+      id:'m8', tag:'ФИНАЛ', tagColor:COLORS.green,
+      title:'Перестановка рёбер',
+      text:'Последний шаг: переставить оставшиеся рёбра последнего слоя на свои места. После этого все шесть граней куба становятся однотонными — куб полностью собран.',
+      diagram: netSVG({U:COLORS.white,D:COLORS.yellow,F:COLORS.green,B:COLORS.blue,L:COLORS.orange,R:COLORS.red}, false),
+      video:'кубик рубика перестановка рёбер финальный шаг сборки'
+    },
+    {
+      id:'m9', tag:'СКОРОСТЬ', tagColor:COLORS.red,
+      title:'Скорость и плавность',
+      text:'Дальше цель — не новый алгоритм, а беглость: собирать без пауз на раздумья, быстрее узнавать ситуации, держать куб двумя руками без перехватов. Засекай время каждой сборки и записывай его в журнал сессий ниже — так будет видно, есть ли реальный прогресс к 20-му часу.',
+      diagram: stopwatchSVG(),
+      video:'кубик рубика как собирать быстрее советы для начинающих'
+    }
+  ];
 
   function defaultState(){
+    var understood = {};
+    MODULES.forEach(function(m){ understood[m.id] = false; });
     return {
       skillName: 'Кубик Рубика (метод слоёв)',
       startedAt: new Date().toISOString().slice(0,10),
-      subskills: [
-        {text:'Обозначения ходов (R, L, U, D, F, B и штрихи)', done:false},
-        {text:'Крест на первом слое', done:false},
-        {text:'Углы первого слоя', done:false},
-        {text:'Второй слой (рёбра)', done:false},
-        {text:'Крест на последнем слое', done:false},
-        {text:'Ориентация углов последнего слоя', done:false},
-        {text:'Перестановка углов', done:false},
-        {text:'Перестановка рёбер (финал)', done:false},
-        {text:'Скорость и плавность сборки', done:false}
-      ],
+      understood: understood,
       sessions: []
     };
   }
@@ -323,135 +407,157 @@
       var raw = localStorage.getItem(STORE_KEY);
       if(!raw) return defaultState();
       var parsed = JSON.parse(raw);
-      if(!parsed || !Array.isArray(parsed.subskills) || !Array.isArray(parsed.sessions)) return defaultState();
+      if(!parsed || !Array.isArray(parsed.sessions)) return defaultState();
+      if(!parsed.understood) parsed.understood = {};
+      MODULES.forEach(function(m){ if(typeof parsed.understood[m.id] !== 'boolean') parsed.understood[m.id] = false; });
+      if(!parsed.skillName) parsed.skillName = 'Кубик Рубика (метод слоёв)';
+      if(!parsed.startedAt) parsed.startedAt = new Date().toISOString().slice(0,10);
       return parsed;
-    }catch(e){
-      return defaultState();
-    }
+    }catch(e){ return defaultState(); }
   }
 
-  function saveState(){
-    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
-  }
-
+  function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
   function totalHours(){
     var t = 0;
-    for(var i=0;i<state.sessions.length;i++){
-      var v = parseFloat(state.sessions[i].dur);
-      if(!isNaN(v)) t += v;
-    }
+    for(var i=0;i<state.sessions.length;i++){ var v = parseFloat(state.sessions[i].dur); if(!isNaN(v)) t += v; }
     return t;
   }
-
   function fmt1(n){ return (Math.round(n*10)/10).toFixed(1); }
 
-  function render(){
-    document.getElementById('skillName').value = state.skillName || '';
-
-    // subskills
-    var subList = document.getElementById('subList');
-    subList.innerHTML = '';
-    if(state.subskills.length === 0){
-      subList.innerHTML = '<div class="empty">Список подпрактик пуст — добавь хотя бы одну.</div>';
-    }
-    var doneCount = 0;
-    state.subskills.forEach(function(s, idx){
-      if(s.done) doneCount++;
+  function renderModules(){
+    var wrap = document.getElementById('modules');
+    wrap.innerHTML = '';
+    MODULES.forEach(function(m){
       var row = document.createElement('div');
-      row.className = 'sub-item' + (s.done ? ' done' : '');
+      row.className = 'module';
+
+      var diag = document.createElement('div');
+      diag.className = 'mod-diagram';
+      diag.innerHTML = m.diagram;
+
+      var body = document.createElement('div');
+      body.className = 'mod-body';
+
+      var tag = document.createElement('span');
+      tag.className = 'mod-tag';
+      tag.style.background = m.tagColor;
+      tag.textContent = m.tag;
+
+      var title = document.createElement('p');
+      title.className = 'mod-title';
+      title.textContent = m.title;
+
+      var text = document.createElement('p');
+      text.className = 'mod-text';
+      text.textContent = m.text;
+
+      var controls = document.createElement('div');
+      controls.className = 'mod-controls';
+
+      var vlink = document.createElement('a');
+      vlink.className = 'video-link';
+      vlink.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(m.video);
+      vlink.target = '_blank';
+      vlink.rel = 'noopener noreferrer';
+      vlink.textContent = '▶ Смотреть видео';
+
+      var label = document.createElement('label');
+      label.className = 'understand-label' + (state.understood[m.id] ? ' done' : '');
       var cb = document.createElement('input');
       cb.type = 'checkbox';
-      cb.checked = !!s.done;
-      cb.addEventListener('change', function(){ toggleSub(idx); });
-      var span = document.createElement('span');
-      span.textContent = s.text;
-      var del = document.createElement('button');
-      del.textContent = '✕';
-      del.addEventListener('click', function(){ removeSub(idx); });
-      row.appendChild(cb); row.appendChild(span); row.appendChild(del);
-      subList.appendChild(row);
-    });
-
-    // log
-    var log = document.getElementById('log');
-    log.innerHTML = '';
-    if(state.sessions.length === 0){
-      log.innerHTML = '<div class="empty">Сессий пока нет — запиши первую практику выше.</div>';
-    }else{
-      var sorted = state.sessions.map(function(s,i){ return {s:s, i:i}; })
-        .sort(function(a,b){ return (b.s.date||'').localeCompare(a.s.date||''); });
-      sorted.forEach(function(item){
-        var s = item.s;
-        var row = document.createElement('div');
-        row.className = 'log-entry';
-        var main = document.createElement('div');
-        main.className = 'log-main';
-        var dateEl = document.createElement('div');
-        dateEl.className = 'log-date';
-        dateEl.textContent = (s.date || '—') + '  ·  ';
-        var durSpan = document.createElement('span');
-        durSpan.className = 'log-dur';
-        durSpan.textContent = fmt1(parseFloat(s.dur) || 0) + ' ч';
-        dateEl.appendChild(durSpan);
-        main.appendChild(dateEl);
-        if(s.note){
-          var noteEl = document.createElement('div');
-          noteEl.className = 'log-note';
-          noteEl.textContent = s.note;
-          main.appendChild(noteEl);
-        }
-        var del = document.createElement('button');
-        del.textContent = '✕';
-        del.addEventListener('click', function(){ removeSession(item.i); });
-        row.appendChild(main);
-        row.appendChild(del);
-        log.appendChild(row);
+      cb.checked = !!state.understood[m.id];
+      cb.addEventListener('change', function(){
+        state.understood[m.id] = cb.checked;
+        saveState(); renderModules(); renderStats();
       });
-    }
+      var span = document.createElement('span');
+      span.textContent = state.understood[m.id] ? 'Материал понят' : 'Понял материал';
+      label.appendChild(cb); label.appendChild(span);
 
-    // dial + stats
+      controls.appendChild(vlink);
+      controls.appendChild(label);
+
+      body.appendChild(tag);
+      body.appendChild(title);
+      body.appendChild(text);
+      body.appendChild(controls);
+
+      row.appendChild(diag);
+      row.appendChild(body);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderStats(){
     var total = totalHours();
     var pct = Math.max(0, Math.min(1, total/20));
-    var circumference = 389.6;
+    var circumference = 364.4;
     var arc = document.getElementById('dialArc');
     arc.setAttribute('stroke-dashoffset', String(circumference * (1-pct)));
-    arc.setAttribute('stroke', total >= 20 ? '#3C6E5C' : '#C6772F');
+    arc.setAttribute('stroke', total >= 20 ? '#3FA76F' : '#2FB8A6');
     document.getElementById('hoursReadout').textContent = fmt1(total);
     document.getElementById('statSessions').textContent = state.sessions.length;
     document.getElementById('statRemaining').textContent = fmt1(Math.max(0, 20-total));
-    document.getElementById('statSubs').textContent = doneCount + ' / ' + state.subskills.length;
+    var understoodCount = MODULES.filter(function(m){ return state.understood[m.id]; }).length;
+    document.getElementById('statUnderstood').textContent = understoodCount + ' / ' + MODULES.length;
     document.getElementById('statStarted').textContent = state.startedAt || '—';
     document.getElementById('milestone').className = 'milestone' + (total >= 20 ? ' show' : '');
   }
 
-  function toggleSub(idx){ state.subskills[idx].done = !state.subskills[idx].done; saveState(); render(); }
-  function removeSub(idx){ state.subskills.splice(idx,1); saveState(); render(); }
-  function addSub(){
-    var input = document.getElementById('newSub');
-    var val = input.value.trim();
-    if(!val) return;
-    state.subskills.push({text: val, done:false});
-    input.value = '';
-    saveState(); render();
+  function renderLog(){
+    var log = document.getElementById('log');
+    log.innerHTML = '';
+    if(state.sessions.length === 0){
+      log.innerHTML = '<div class="empty">Сессий пока нет — запиши первую практику выше.</div>';
+      return;
+    }
+    var sorted = state.sessions.map(function(s,i){ return {s:s,i:i}; })
+      .sort(function(a,b){ return (b.s.date||'').localeCompare(a.s.date||''); });
+    sorted.forEach(function(item){
+      var s = item.s;
+      var row = document.createElement('div');
+      row.className = 'log-entry';
+      var main = document.createElement('div');
+      main.className = 'log-main';
+      var dateEl = document.createElement('div');
+      dateEl.className = 'log-date';
+      dateEl.textContent = (s.date || '—') + '  ·  ';
+      var durSpan = document.createElement('span');
+      durSpan.className = 'log-dur';
+      durSpan.textContent = fmt1(parseFloat(s.dur) || 0) + ' ч';
+      dateEl.appendChild(durSpan);
+      main.appendChild(dateEl);
+      if(s.note){
+        var noteEl = document.createElement('div');
+        noteEl.className = 'log-note';
+        noteEl.textContent = s.note;
+        main.appendChild(noteEl);
+      }
+      var del = document.createElement('button');
+      del.textContent = '✕';
+      del.addEventListener('click', function(){ removeSession(item.i); });
+      row.appendChild(main); row.appendChild(del);
+      log.appendChild(row);
+    });
   }
 
+  function render(){ renderModules(); renderStats(); renderLog(); }
+
   function addSession(){
-    var dateEl = document.getElementById('sDate');
     var durEl = document.getElementById('sDur');
+    var dateEl = document.getElementById('sDate');
     var noteEl = document.getElementById('sNote');
     var date = dateEl.value || new Date().toISOString().slice(0,10);
     var dur = parseFloat(durEl.value);
     if(isNaN(dur) || dur <= 0){
-      durEl.style.borderColor = '#A6432F';
+      durEl.style.borderColor = '#D6543F';
       setTimeout(function(){ durEl.style.borderColor = ''; }, 1200);
       return;
     }
-    state.sessions.push({date: date, dur: dur, note: noteEl.value.trim()});
-    durEl.value = '';
-    noteEl.value = '';
+    state.sessions.push({date:date, dur:dur, note: noteEl.value.trim()});
+    durEl.value = ''; noteEl.value = '';
     saveState(); render();
   }
-
   function removeSession(idx){ state.sessions.splice(idx,1); saveState(); render(); }
 
   function exportData(){
@@ -459,14 +565,10 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     var safeName = (state.skillName || 'skill').toLowerCase().replace(/[^a-z0-9а-яё]+/gi,'-').slice(0,40);
-    a.href = url;
-    a.download = 'skill20h-' + safeName + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = 'skill20h-' + safeName + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
-
   function importData(event){
     var file = event.target.files[0];
     if(!file) return;
@@ -474,40 +576,23 @@
     reader.onload = function(){
       try{
         var parsed = JSON.parse(reader.result);
-        if(!parsed || !Array.isArray(parsed.subskills) || !Array.isArray(parsed.sessions)){
-          alert('Файл не похож на экспорт этого трекера.');
-          return;
-        }
-        state = parsed;
-        saveState();
-        render();
-      }catch(e){
-        alert('Не удалось прочитать файл.');
-      }
+        if(!parsed || !Array.isArray(parsed.sessions)){ alert('Файл не похож на экспорт этого трекера.'); return; }
+        if(!parsed.understood) parsed.understood = {};
+        MODULES.forEach(function(m){ if(typeof parsed.understood[m.id] !== 'boolean') parsed.understood[m.id] = false; });
+        state = parsed; saveState(); render();
+      }catch(e){ alert('Не удалось прочитать файл.'); }
     };
     reader.readAsText(file);
     event.target.value = '';
   }
-
   function resetAll(){
     if(!confirm('Стереть весь прогресс по этому навыку? Это нельзя отменить.')) return;
-    state = defaultState();
-    saveState();
-    render();
+    state = defaultState(); saveState(); render();
   }
 
-  // init — order matters: state, then handlers, then first render
   state = loadState();
-
-  document.getElementById('skillName').addEventListener('input', function(e){
-    state.skillName = e.target.value;
-    saveState();
-  });
-  document.getElementById('newSub').addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); addSub(); }
-  });
+  document.getElementById('skillName').addEventListener('input', function(e){ state.skillName = e.target.value; saveState(); });
   document.getElementById('sDate').value = new Date().toISOString().slice(0,10);
-
   render();
 </script>
 </body>
